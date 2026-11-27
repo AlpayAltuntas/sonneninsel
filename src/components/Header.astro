@@ -1,0 +1,124 @@
+---
+import SunMark from './SunMark.astro';
+import Wordmark from './Wordmark.astro';
+import LangSwitcher from './LangSwitcher.astro';
+import { business } from '../data/business';
+import { useTranslations, localePath, type Lang } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const links = [
+  { href: '#sun', label: t.nav.sun },
+  { href: '#beauty', label: t.nav.beauty },
+  { href: '#kiosk', label: t.nav.kiosk },
+  { href: '#besuch', label: t.nav.visit },
+];
+---
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a class="brand" href={localePath(lang, '/')} aria-label={t.a11y.home}>
+      <SunMark class="brand-sun" />
+      <Wordmark class="brand-word" label={false} />
+    </a>
+
+    <nav class="nav" aria-label={t.a11y.nav}>
+      <ul role="list" id="nav-list">
+        {links.map((l) => <li><a class="link nav-link" href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <LangSwitcher lang={lang} />
+      <a class="btn btn-primary call" href={business.phone.href}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        {t.nav.call}
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list" data-menu-btn
+        data-label-open={t.a11y.menuOpen} data-label-close={t.a11y.menuClose} aria-label={t.a11y.menuOpen}>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed; inset-inline: 0; top: 0; z-index: 50;
+    color: var(--schild);
+    transition: background-color var(--dur-base) linear, color var(--dur-base) linear, box-shadow var(--dur-base) linear;
+  }
+  .site-header.is-solid {
+    background: color-mix(in srgb, var(--schild) 96%, transparent);
+    color: var(--putz);
+    box-shadow: 0 1px 0 var(--line-on-dark);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); min-height: 4.5rem; }
+
+  .brand { display: flex; align-items: center; gap: var(--s-2); text-decoration: none; color: inherit; min-height: 44px; }
+  .brand :global(.brand-sun) { width: 2.75rem; color: inherit; }
+  .brand :global(.brand-word) { width: 8.5rem; transform: translateY(-2px); }
+  .is-solid .brand { color: var(--neon); }
+
+  .nav ul { display: flex; gap: var(--s-6); margin: 0; padding: 0; }
+  .nav-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; background-position: 0 75%; }
+
+  .actions { display: flex; align-items: center; gap: var(--s-2); }
+  .call { min-height: 44px; padding-inline: 1.15rem; }
+  .is-solid .call { background: var(--neon); color: var(--schild); }
+  .is-solid .call:hover { box-shadow: var(--glow-m); }
+
+  .menu-btn { display: none; }
+
+  @media (max-width: 860px) {
+    .call { display: none; }
+    .menu-btn {
+      display: grid; place-content: center; gap: 7px; width: 48px; height: 48px;
+      background: transparent; border: 0; cursor: pointer; padding: 0; border-radius: var(--r-pill);
+    }
+    .menu-btn span { display: block; width: 24px; height: 2px; background: currentColor; border-radius: 2px;
+      transition: transform var(--dur-base) var(--ease-out); }
+    .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(4.5px) rotate(45deg); }
+    .menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+
+    .nav ul {
+      position: fixed; inset: 4.5rem 0 0 0; z-index: -1;
+      flex-direction: column; gap: 0; padding: var(--s-6) var(--gutter);
+      background: var(--schild); color: var(--putz);
+      visibility: hidden; opacity: 0; transform: translateY(-8px);
+      transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
+    }
+    .nav ul.is-open { overscroll-behavior: contain; }
+    .nav ul.is-open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+    .nav li { border-bottom: 1px solid var(--line-on-dark); }
+    .nav-link { font-size: var(--step-3); font-weight: 700; font-variation-settings: "wdth" 82; min-height: 4.5rem; width: 100%; background: none; }
+    .site-header:has(.is-open) { background: var(--schild); color: var(--putz); }
+    .site-header:has(.is-open) .brand { color: var(--neon); }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-btn]');
+  const list = document.getElementById('nav-list');
+  const sky = document.querySelector('[data-sky]');
+
+  if (header && sky) {
+    new IntersectionObserver(([e]) => header.classList.toggle('is-solid', !e.isIntersecting), {
+      rootMargin: '-72px 0px 0px 0px',
+    }).observe(sky);
+  } else header?.classList.add('is-solid');
+
+  const setOpen = (open: boolean) => {
+    if (!btn || !list) return;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', (open ? btn.dataset.labelClose : btn.dataset.labelOpen) ?? '');
+    list.classList.toggle('is-open', open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    // Keep Tab inside the open menu: the page behind is out of reach.
+    document.querySelectorAll('main, .site-footer').forEach((el) => el.toggleAttribute('inert', open));
+  };
+  btn?.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+  list?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn?.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); } });
+</script>

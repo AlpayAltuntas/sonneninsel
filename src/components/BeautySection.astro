@@ -1,0 +1,44 @@
+---
+import PhotoSlot from './PhotoSlot.astro';
+import { business, whatsappUrl } from '../data/business';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section id="beauty" class="ground-light section" aria-labelledby="beauty-title">
+  <div class="wrap split">
+    <div class="copy">
+      <h2 id="beauty-title">{t.beauty.h2}</h2>
+      <p class="lead muted">{t.beauty.text}</p>
+      <div class="list">
+        <h3 class="list-title">{t.beauty.servicesTitle}</h3>
+        <ul class="services" role="list">
+          {business.beauty.map((k) => <li>{t.beauty.services[k]}</li>)}
+        </ul>
+      </div>
+      <a class="btn btn-primary cta" href={whatsappUrl(t.beauty.whatsappText)} target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>
+        {t.beauty.cta}
+      </a>
+    </div>
+    <PhotoSlot todo="Beauty-Behandlung, Detail (Hochformat)" ratio="4 / 5" ratioSm="3 / 2" tone="light" alt={t.beauty.photoAlt} class="pic" />
+  </div>
+</section>
+
+<style>
+  .split { display: grid; gap: var(--s-7); align-items: center; }
+  .copy { display: grid; gap: var(--s-5); justify-items: start; }
+  .list { width: 100%; }
+  .list-title { margin-bottom: var(--s-4); }
+  .services { margin: 0; padding: 0; border-top: 1px solid var(--line); width: min(100%, 30rem); }
+  .services li { padding-block: var(--s-3); border-bottom: 1px solid var(--line); }
+  .cta { margin-top: var(--s-2); }
+  @media (min-width: 900px) {
+    .split { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-9); }
+  }
+  @media (max-width: 899px) {
+    .cta { width: 100%; white-space: normal; text-align: center; }
+  }
+</style>

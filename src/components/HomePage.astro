@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Worlds from './Worlds.astro';
+import SunSection from './SunSection.astro';
+import BeautySection from './BeautySection.astro';
+import KioskSection from './KioskSection.astro';
+import Visit from './Visit.astro';
+import Contact from './Contact.astro';
+import Footer from './Footer.astro';
+import MobileBar from './MobileBar.astro';
+import type { Lang } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Base lang={lang} alternates>
+  <Header slot="header" lang={lang} />
+  <Hero lang={lang} />
+  <Worlds lang={lang} />
+  <SunSection lang={lang} />
+  <BeautySection lang={lang} />
+  <KioskSection lang={lang} />
+  <Visit lang={lang} />
+  <Contact lang={lang} />
+  <Fragment slot="footer">
+    <Footer lang={lang} />
+    <MobileBar lang={lang} />
+  </Fragment>
+</Base>

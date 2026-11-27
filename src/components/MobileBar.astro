@@ -1,0 +1,47 @@
+---
+import { business, whatsappUrl } from '../data/business';
+import { useTranslations, type Lang } from '../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<nav class="mobile-bar ground-dark" aria-label={t.a11y.quick} data-mobile-bar>
+  <a class="btn btn-primary" href={business.phone.href}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    {t.bar.call}
+  </a>
+  <a class="btn btn-secondary" href={whatsappUrl(t.contact.whatsappText)} target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>
+    {t.bar.whatsapp}
+  </a>
+</nav>
+<style>
+  .mobile-bar { display: none; }
+  @media (max-width: 767px) {
+    .mobile-bar {
+      position: fixed; inset-inline: 0; bottom: 0; z-index: 40;
+      display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3);
+      padding: var(--s-3) var(--gutter) calc(var(--s-3) + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line-on-dark);
+      transition: transform var(--dur-base) var(--ease-out);
+    }
+    .mobile-bar.is-hidden { transform: translateY(110%); }
+    .mobile-bar .btn { padding-inline: var(--s-3); }
+    :global(body) { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+  }
+</style>
+<script>
+  // Hide the bar while the hero or contact buttons are on screen: never two copies of the same action at once.
+  const bar = document.querySelector<HTMLElement>('[data-mobile-bar]');
+  const targets = document.querySelectorAll('[data-hero-ctas], #kontakt .ctas');
+  if (bar && targets.length) {
+    const seen = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+      const hide = seen.size > 0;
+      bar.classList.toggle('is-hidden', hide);
+      bar.toggleAttribute('inert', hide);
+    });
+    targets.forEach((t) => io.observe(t));
+  }
+</script>

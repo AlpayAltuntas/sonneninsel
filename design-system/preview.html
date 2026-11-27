@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonneninsel – Design System Preview</title>
+<!-- Preview only: the live site self-hosts fonts via @fontsource (no Google CDN). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../src/styles/tokens.css">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:var(--step-0);line-height:var(--lh-body);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--max-w);margin-inline:auto;padding-inline:var(--gutter)}
+  :focus-visible{outline:2px solid var(--focus-on-light);outline-offset:3px}
+  .dark :focus-visible{outline-color:var(--focus)}
+
+  h1,h2,h3{font-weight:700;font-variation-settings:"wdth" 82,"opsz" 96;letter-spacing:-0.02em;margin:0}
+  h1{font-size:var(--step-5);line-height:var(--lh-tight)}
+  h2{font-size:var(--step-4);line-height:var(--lh-head)}
+  h3{font-size:var(--step-2);line-height:var(--lh-head)}
+  p{margin:0;max-width:var(--measure)}
+
+  /* ---------- brand ---------- */
+  .wordmark{display:block;aspect-ratio:841/164;background:currentColor;
+    -webkit-mask:url(../public/brand/wordmark.svg) no-repeat center/contain;mask:url(../public/brand/wordmark.svg) no-repeat center/contain}
+  .glow{filter:var(--glow-filter)}
+  .lockup{display:grid;justify-items:center;gap:var(--s-3);color:var(--neon)}
+  .lockup .sun{width:clamp(72px,10vw,120px)}
+  .lockup .wordmark{width:clamp(220px,38vw,460px)}
+  .lockup .tag{font-size:var(--step--1);letter-spacing:.32em;font-weight:500;color:var(--text-on-dark);font-variation-settings:"wdth" 100}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;background:var(--bg-dark);color:var(--text-on-dark);overflow:clip}
+  .sky{background:var(--abendhimmel);padding-block:var(--s-9) 0;position:relative}
+  .sky .sun{display:block;width:min(56vw,420px);margin-inline:auto;color:var(--neon-hell);margin-bottom:-2px}
+  .horizon{height:2px;background:var(--neon);box-shadow:var(--glow-m);transform-origin:center}
+  .hero-body{display:grid;gap:var(--s-7);padding-block:var(--s-8) var(--s-9)}
+  @media (min-width:900px){.hero-body{grid-template-columns:1.1fr .9fr;align-items:end}}
+  .hero-body p{color:var(--muted-on-dark);font-size:var(--step-1);margin-top:var(--s-5)}
+  .hero-photo{border-radius:var(--r-m);aspect-ratio:16/9;object-fit:cover;width:100%;height:auto;display:block}
+  .ctas{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-6)}
+  .status{margin-top:var(--s-5);display:inline-flex;align-items:center;gap:.6em;font-size:var(--step--1);color:var(--text-on-dark)}
+  .status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--efeu-hell);box-shadow:0 0 0 4px rgb(124 194 119 / .18)}
+
+  /* sunrise: the one orchestrated moment */
+  .sun .sun-arc,.sun .ray{stroke-dasharray:1;stroke-dashoffset:0}
+  @media (prefers-reduced-motion:no-preference){
+    .hero .horizon{animation:draw-x 300ms var(--ease-out) both}
+    .hero .sun .sun-arc{stroke-dashoffset:1;animation:draw 400ms var(--ease-out) 300ms forwards}
+    .hero .sun .ray{opacity:0;animation:ignite 420ms steps(1,end) forwards}
+    .hero .sun .ray:nth-child(6){animation-delay:700ms}
+    .hero .sun .ray:nth-child(5),.hero .sun .ray:nth-child(7){animation-delay:760ms}
+    .hero .sun .ray:nth-child(4),.hero .sun .ray:nth-child(8){animation-delay:820ms}
+    .hero .sun .ray:nth-child(3),.hero .sun .ray:nth-child(9){animation-delay:880ms}
+    .hero .sun .ray:nth-child(2),.hero .sun .ray:nth-child(10){animation-delay:940ms}
+    .hero .sky .sun{filter:none;animation:glow-in 500ms var(--ease-out) 1000ms forwards}
+  }
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes draw-x{from{transform:scaleX(0)}}
+  @keyframes ignite{0%{opacity:1}18%{opacity:.25}32%{opacity:1}55%{opacity:.55}70%,100%{opacity:1}}
+  @keyframes glow-in{to{filter:var(--glow-filter)}}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;gap:.55em;min-height:48px;padding:0 1.5rem;border-radius:var(--r-pill);font:inherit;font-weight:600;font-size:var(--step-0);text-decoration:none;cursor:pointer;border:1.5px solid transparent;transition:box-shadow var(--dur-base) var(--ease-out),background-color var(--dur-fast)}
+  .btn:active{transform:translateY(1px)}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn-primary{background:var(--neon);color:var(--schild)}
+  .btn-primary:hover{box-shadow:var(--glow-m)}
+  .btn-ghost{background:transparent;color:var(--text-on-dark);border-color:var(--neon)}
+  .btn-ghost:hover{box-shadow:var(--glow-s)}
+  .light .btn-ghost{color:var(--schild);border-color:var(--schild)}
+  .light .btn-ghost:hover{box-shadow:none;background:var(--sand)}
+
+  /* ---------- welten strip ---------- */
+  .dark{background:var(--bg-dark);color:var(--text-on-dark)}
+  .welten{display:grid;padding-block:var(--section-y)}
+  .welt{padding:var(--s-5) 0;display:grid;gap:var(--s-3);align-content:start}
+  .welt + .welt{border-top:var(--stroke) solid var(--neon)}
+  @media (min-width:800px){
+    .welten{grid-template-columns:repeat(3,1fr)}
+    .welt{padding:0 var(--s-6)}
+    .welt:first-child{padding-inline-start:0}
+    .welt + .welt{border-top:0;border-inline-start:var(--stroke) solid var(--neon)}
+  }
+  .welt p{color:var(--muted-on-dark)}
+  .welt .ph{aspect-ratio:4/3;border-radius:var(--r-m);background:var(--schild-2);display:grid;place-items:center;color:var(--muted-on-dark);font-size:var(--step--1);border:1px dashed var(--line-on-dark)}
+
+  /* ---------- menu board ---------- */
+  .board{background:var(--schild-2);border:1px solid var(--line-on-dark);border-radius:var(--r-m);padding:var(--s-6);max-width:36rem}
+  .board h3{color:var(--neon);text-shadow:var(--glow-s);margin-bottom:var(--s-5)}
+  .board ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-3)}
+  .board li{display:flex;align-items:baseline;gap:var(--s-2)}
+  .board li::after{content:"";order:1;flex:1;border-bottom:1px dotted var(--line-on-dark);transform:translateY(-.3em)}
+  .board .price{order:2;font-variant-numeric:tabular-nums;color:var(--neon)}
+
+  /* ---------- system section ---------- */
+  .sys{padding-block:var(--section-y);display:grid;gap:var(--s-8)}
+  .sys h2{margin-bottom:var(--s-5)}
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s-4)}
+  .sw{border-radius:var(--r-s);overflow:hidden;border:1px solid var(--line)}
+  .sw b{display:block;height:84px}
+  .sw span{display:block;padding:var(--s-2) var(--s-3);font-size:var(--step--1);line-height:1.35;background:var(--putz)}
+  .dusk{height:120px;border-radius:var(--r-m);background:var(--abendhimmel)}
+  .scale > *{margin-block:0 var(--s-4)}
+  .muted{color:var(--text-muted)}
+  .row{display:flex;flex-wrap:wrap;gap:var(--s-4);align-items:center}
+  .light a{color:var(--link)}
+  .rtl{font-family:var(--font-ar);background:var(--sand);padding:var(--s-6);border-radius:var(--r-m)}
+  .rtl h3{letter-spacing:0}
+  .rtl p{line-height:1.65}
+  .note{font-size:var(--step--1);color:var(--text-muted);border-top:1px solid var(--line);padding-top:var(--s-4)}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="sky">
+    <svg class="sun" viewBox="20 10 680 320" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round">
+        <path class="sun-arc" pathLength="1" d="M175 320C175 234.39 257.83 165 360 165S545 234.39 545 320"/>
+        <path class="ray" pathLength="1" d="M150 320H30"/>
+        <path class="ray" pathLength="1" d="M165.98 251.12 55.12 205.2"/>
+        <path class="ray" pathLength="1" d="M211.51 192.72 126.66 107.87"/>
+        <path class="ray" pathLength="1" d="M279.64 153.7 233.71 42.84"/>
+        <path class="ray" pathLength="1" d="M360 140V20"/>
+        <path class="ray" pathLength="1" d="M440.36 153.7 486.29 42.84"/>
+        <path class="ray" pathLength="1" d="M508.49 192.72 593.34 107.87"/>
+        <path class="ray" pathLength="1" d="M554.02 251.12 664.88 205.2"/>
+        <path class="ray" pathLength="1" d="M570 320H690"/>
+      </g>
+    </svg>
+  </div>
+  <div class="horizon"></div>
+  <div class="wrap hero-body">
+    <div>
+      <h1>Dein Stück Sonne in Wilhelmsburg.</h1>
+      <p>Bräunen, entspannen, genießen – und auf dem Weg nach draußen einen frischen Kaffee mitnehmen. Neuenfelder Straße 91.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+4940000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Jetzt anrufen</a>
+        <a class="btn btn-ghost" href="https://wa.me/4900000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>Per WhatsApp schreiben</a>
+      </div>
+      <div class="status" role="status">Jetzt geöffnet · bis 20:00 Uhr</div>
+    </div>
+    <img class="hero-photo" src="../src/assets/images/fassade-konzept.jpg" width="1600" height="901" alt="Die Sonneninsel am Abend: schwarzes Schild mit goldener Neonschrift, Kiosk-Theke links, Salon rechts.">
+  </div>
+</header>
+
+<!-- DREI WELTEN -->
+<section class="dark" aria-labelledby="welten">
+  <div class="wrap welten">
+    <h2 id="welten" style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)">Drei Welten</h2>
+    <div class="welt"><div class="ph">Foto: Kabine</div><h3>Sun</h3><p>Moderne Sonnenbänke, saubere Kabinen, persönliche Beratung zu deinem Hauttyp.</p></div>
+    <div class="welt"><div class="ph">Foto: Beauty</div><h3>Beauty</h3><p>Pflege und Treatments, die dir gut tun – in ruhiger, warmer Atmosphäre.</p></div>
+    <div class="welt"><div class="ph">Foto: Kiosk-Theke</div><h3>Kiosk 61 To Go</h3><p>Frische Backwaren, belegte Brötchen und Kaffee to go – ab früh morgens.</p></div>
+  </div>
+</section>
+
+<!-- BRAND + MENU BOARD -->
+<section class="dark" style="background:var(--schild-2)">
+  <div class="wrap sys" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));align-items:center">
+    <div class="lockup">
+      <svg class="sun glow" viewBox="20 10 680 320" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"><path d="M175 320C175 234.39 257.83 165 360 165S545 234.39 545 320M150 320H30M165.98 251.12 55.12 205.2M211.51 192.72 126.66 107.87M279.64 153.7 233.71 42.84M360 140V20M440.36 153.7 486.29 42.84M508.49 192.72 593.34 107.87M554.02 251.12 664.88 205.2M570 320H690"/></g></svg>
+      <span class="glow" style="display:block"><span class="wordmark" role="img" aria-label="Sonneninsel"></span></span>
+      <span class="tag">BEAUTY · SUN · KIOSK</span>
+    </div>
+    <div class="board">
+      <h3>Kiosk 61 To Go</h3>
+      <ul>
+        <li>Franzbrötchen <span class="price">[0,00 €]</span></li>
+        <li>Belegtes Brötchen, Käse <span class="price">[0,00 €]</span></li>
+        <li>Belegtes Brötchen, Schinken <span class="price">[0,00 €]</span></li>
+        <li>Cappuccino to go <span class="price">[0,00 €]</span></li>
+        <li>Kaffee to go <span class="price">[0,00 €]</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEM -->
+<main class="light">
+  <div class="wrap sys">
+    <section>
+      <h2>Farbe</h2>
+      <div class="swatches">
+        <div class="sw"><b style="background:#1A1512"></b><span>Schild<br>#1A1512</span></div>
+        <div class="sw"><b style="background:#2A231D"></b><span>Schild 2<br>#2A231D</span></div>
+        <div class="sw"><b style="background:#F2B544"></b><span>Neon<br>#F2B544</span></div>
+        <div class="sw"><b style="background:#C7861A"></b><span>Bernstein<br>#C7861A</span></div>
+        <div class="sw"><b style="background:#8A5A0B"></b><span>Bernstein Ink<br>#8A5A0B</span></div>
+        <div class="sw"><b style="background:#F5EBDC"></b><span>Putz<br>#F5EBDC</span></div>
+        <div class="sw"><b style="background:#EADCC6"></b><span>Sand<br>#EADCC6</span></div>
+        <div class="sw"><b style="background:#2F6A2C"></b><span>Efeu<br>#2F6A2C</span></div>
+      </div>
+      <div class="dusk" style="margin-top:var(--s-4)" role="img" aria-label="Abendhimmel-Verlauf von Lavendel über Rosé zu Apricot"></div>
+    </section>
+
+    <section class="scale">
+      <h2>Typografie</h2>
+      <p class="muted">Bricolage Grotesque, schmal gesetzt für Überschriften, normal breit im Fließtext.</p>
+      <h1>Sonne, wann immer du willst.</h1>
+      <h2>Frisch auf die Hand.</h2>
+      <h3>Zeit für dich.</h3>
+      <p>Ob Urlaubsbräune im November oder ein kurzer Wärme-Moment nach Feierabend: In unseren gepflegten Kabinen bräunst du entspannt und sicher. Wir beraten dich gern, welche Bank und welche Dauer zu deinem Hauttyp passen. <a href="#">Preise ansehen</a></p>
+      <div class="row" style="margin-top:var(--s-5)">
+        <a class="btn btn-primary" href="#">Jetzt anrufen</a>
+        <a class="btn btn-ghost" href="#">Termin per WhatsApp anfragen</a>
+      </div>
+    </section>
+
+    <section class="rtl" dir="rtl" lang="ar">
+      <h3>قطعتك من الشمس في فيلهلمسبورغ.</h3>
+      <p>سمرة، استرخاء، متعة – وقهوة طازجة في طريقك. شارع نويِنفِلدر ٩١.</p>
+      <p class="note" style="margin-top:var(--s-4)">Vazirmatn, RTL. Text is placeholder for the layout check and needs a professional translation.</p>
+    </section>
+
+    <p class="note">Placeholders: phone number, WhatsApp number, opening hours, prices and photos (marked [ ]). Source: <code>src/data/business.ts</code> in Phase 2.</p>
+  </div>
+</main>
+</body>
+</html>

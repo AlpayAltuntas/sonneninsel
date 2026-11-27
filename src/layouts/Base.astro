@@ -1,0 +1,96 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import fassade from '../assets/images/fassade-konzept.jpg';
+import { business, DAYS } from '../data/business';
+import { languages, langs, localePath, useTranslations, type Lang, withBase } from '../i18n/utils';
+
+interface Props { lang: Lang; title?: string; description?: string; noindex?: boolean; alternates?: boolean }
+const { lang, title, description, noindex = false, alternates = false } = Astro.props;
+const t = useTranslations(lang);
+const pageTitle = title ?? t.meta.title;
+const pageDesc = description ?? t.meta.description;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const home = new URL(withBase('/'), Astro.site).toString();
+const og = await getImage({ src: fassade, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const ogUrl = new URL(og.src, Astro.site);
+
+const dayCode = { mo: 'Monday', di: 'Tuesday', mi: 'Wednesday', do: 'Thursday', fr: 'Friday', sa: 'Saturday', so: 'Sunday' } as const;
+const spec = (h: Record<string, [string, string][]>) =>
+  DAYS.flatMap((d) => h[d].map(([opens, closes]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: dayCode[d], opens, closes })));
+const address = {
+  '@type': 'PostalAddress',
+  streetAddress: business.address.street,
+  postalCode: business.address.postalCode,
+  addressLocality: business.address.city,
+  addressCountry: business.address.country,
+};
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['TanningSalon', 'BeautySalon'],
+      '@id': `${home}#studio`,
+      name: business.name,
+      url: home,
+      image: ogUrl.toString(),
+      telephone: business.phone.href.replace('tel:', ''),
+      address,
+      geo: { '@type': 'GeoCoordinates', latitude: business.geo.lat, longitude: business.geo.lng },
+      openingHoursSpecification: spec(business.hours.studio),
+    },
+    {
+      '@type': 'CafeOrCoffeeShop',
+      '@id': `${home}#kiosk`,
+      name: `${business.kioskName} – ${business.name}`,
+      address,
+      servesCuisine: 'Coffee, bakery',
+      openingHoursSpecification: spec(business.hours.kiosk),
+      containedInPlace: { '@id': `${home}#studio` },
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang={lang} dir={languages[lang].dir} data-type="place">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <link rel="canonical" href={canonical} />
+    {/* The GitHub Pages copy is a preview with placeholder data: keep it out of search results. */}
+    {(noindex || import.meta.env.BASE_URL !== '/') && <meta name="robots" content="noindex" />}
+    {alternates && langs.map((l) => (
+      <link rel="alternate" hreflang={languages[l].hreflang} href={new URL(localePath(l, '/'), Astro.site)} />
+    ))}
+    {alternates && <link rel="alternate" hreflang="x-default" href={home} />}
+    <meta name="page-type" content="place" />
+    <meta name="page-kind" content="place" />
+    <meta name="site-kind" content="other" />
+    <meta name="theme-color" content="#1A1512" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={languages[lang].og} />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.a11y.skip}</a>
+    <slot name="header" />
+    <main id="main">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>

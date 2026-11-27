@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.taste-skill/
+.DS_Store
+.env
+.env.*
+shots/
+
+# Local Claude Code skills and settings (not part of the site)
+.claude/

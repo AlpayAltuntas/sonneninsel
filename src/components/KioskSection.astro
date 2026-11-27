@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import PriceList from './PriceList.astro';
+import OpenStatus from './OpenStatus.astro';
+import milch from '../assets/images/standin/kaffee-milch.jpg';
+import ofen from '../assets/images/standin/backofen.webp';
+import { business, formatPrice, whatsappUrl } from '../data/business';
+import { useTranslations, languages, type Lang } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const intl = languages[lang].intl;
+const rows = business.prices.kiosk.map((p) => ({ label: t.kiosk.items[p.key], price: formatPrice(p.price, intl) }));
+---
+<section id="kiosk" class="ground-dark section" aria-labelledby="kiosk-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="kiosk-title">{t.kiosk.h2}</h2>
+      <p class="lead muted">{t.kiosk.text}</p>
+    </div>
+
+    <div class="layout">
+      <div class="board">
+        <h3 class="board-title" translate="no">{t.kiosk.boardTitle}</h3>
+        <PriceList rows={rows} />
+        <p class="muted">{t.kiosk.more}</p>
+        <OpenStatus lang={lang} which="kiosk" />
+        <a class="btn btn-primary order" href={whatsappUrl(t.kiosk.orderText)} target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>
+          {t.kiosk.order}
+        </a>
+      </div>
+
+      <div class="frame tall">
+        <!-- STAND-IN: replace with the Kiosk 61 coffee machine / counter -->
+        <Image src={milch} alt={t.kiosk.altMilk} widths={[400, 720]} sizes="(max-width: 899px) 100vw, 30vw" style="object-position:40% 55%" />
+      </div>
+      <div class="frame small">
+        <!-- STAND-IN: replace with the client's own baked goods -->
+        <Image src={ofen} alt={t.kiosk.altOven} widths={[480, 800, 1200]} sizes="(max-width: 899px) 100vw, 60vw" style="object-position:50% 60%" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .layout { display: grid; gap: var(--s-5); }
+  .board {
+    background: var(--schild-2); border: 1px solid var(--line-on-dark); border-radius: var(--r-m);
+    padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); display: grid; gap: var(--s-5); align-content: start;
+  }
+  .board-title { color: var(--neon); text-shadow: var(--glow-s); }
+  .order { justify-self: start; }
+  .tall { aspect-ratio: 4 / 5; }
+  .small { aspect-ratio: 1; }
+
+  @media (min-width: 900px) {
+    /* Three boxes, one floor and one ceiling: the photos take the board's height. */
+    .layout { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); align-items: stretch; }
+    .tall, .small { aspect-ratio: auto; position: relative; min-height: 22rem; }
+    .tall :global(img), .small :global(img) { position: absolute; inset: 0; }
+  }
+  @media (max-width: 899px) {
+    .layout { grid-template-columns: 1fr 1fr; }
+    .board { grid-column: 1 / -1; }
+    .order { justify-self: start; }
+  .tall { aspect-ratio: 4 / 5; }
+    .small { aspect-ratio: 4 / 5; }
+  }
+</style>

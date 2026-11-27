@@ -1,0 +1,75 @@
+---
+/**
+ * Live "open now" chip, computed in the browser in Europe/Berlin time from business.ts.
+ * Renders nothing visible until the script has run, so it never shows a wrong state.
+ */
+import { business } from '../data/business';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props { lang: Lang; which?: 'studio' | 'kiosk'; label?: boolean; class?: string }
+const { lang, which = 'studio', label = false, class: cls } = Astro.props;
+const t = useTranslations(lang);
+const data = JSON.stringify({
+  hours: business.hours[which],
+  s: t.status,
+  d: t.visit.daysShort,
+  prefix: label ? t.status[which] : '',
+});
+---
+<p class:list={['status', cls]} data-status={data} aria-live="polite" hidden></p>
+
+<style>
+  .status { display: inline-flex; align-items: center; gap: 0.6em; font-size: var(--step--1); font-weight: 500; }
+  .status::before {
+    content: ''; width: 8px; height: 8px; border-radius: 50%; flex: none;
+    background: currentColor; opacity: 0.45;
+  }
+  .status.is-open::before { opacity: 1; background: var(--efeu); box-shadow: 0 0 0 4px rgb(47 106 44 / 0.15); }
+  :global(:is(.ground-dark, .ground-dark-2)) .status.is-open::before { background: var(--efeu-hell); box-shadow: 0 0 0 4px rgb(124 194 119 / 0.18); }
+</style>
+
+<script>
+  type Data = { hours: Record<string, [string, string][]>; s: Record<string, string>; d: Record<string, string>; prefix: string };
+  const KEYS = ['so', 'mo', 'di', 'mi', 'do', 'fr', 'sa'];
+  const fill = (str: string, v: Record<string, string>) => str.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
+  const toMin = (hm: string) => { const [h, m] = hm.split(':').map(Number); return h * 60 + m; };
+
+  function berlinNow() {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Berlin', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false,
+    }).formatToParts(new Date());
+    const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
+    const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+    return { day, min: (Number(get('hour')) % 24) * 60 + Number(get('minute')) };
+  }
+
+  function render(el: HTMLElement) {
+    const data: Data = JSON.parse(el.dataset.status!);
+    const { day, min } = berlinNow();
+    const today = data.hours[KEYS[day]] ?? [];
+    const open = today.find(([o, c]) => min >= toMin(o) && min < toMin(c));
+    let text: string;
+    if (open) {
+      text = fill(data.s.openUntil, { time: open[1] });
+    } else {
+      const later = today.find(([o]) => toMin(o) > min);
+      if (later) text = fill(data.s.closedOpensToday, { time: later[0] });
+      else {
+        let next = '';
+        for (let i = 1; i <= 7 && !next; i++) {
+          const k = KEYS[(day + i) % 7];
+          const slot = data.hours[k]?.[0];
+          if (slot) next = fill(data.s.closedOpens, { day: data.d[k], time: slot[0] });
+        }
+        text = next;
+      }
+    }
+    el.textContent = data.prefix ? `${data.prefix}: ${text}` : text;
+    el.classList.toggle('is-open', Boolean(open));
+    el.hidden = !text;
+  }
+
+  const all = () => document.querySelectorAll<HTMLElement>('[data-status]').forEach(render);
+  all();
+  setInterval(all, 60_000);
+</script>

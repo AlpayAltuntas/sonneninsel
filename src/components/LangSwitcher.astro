@@ -1,0 +1,64 @@
+---
+/** Language menu: a native <details> popover. Each language in its own name; links go to the same page. */
+import { languages, langs, localePath, useTranslations, type Lang } from '../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<details class="lang" data-lang-menu>
+  <summary>
+    <span class="visually-hidden">{t.a11y.lang}: {languages[lang].label}</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+    <span aria-hidden="true">{languages[lang].short}</span>
+  </summary>
+  <ul role="list">
+    {langs.map((l) => (
+      <li>
+        <a href={localePath(l, '/')} lang={languages[l].hreflang} hreflang={languages[l].hreflang}
+           aria-current={l === lang ? 'true' : undefined}>
+          {languages[l].label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>
+
+<style>
+  .lang { position: relative; }
+  summary {
+    list-style: none; display: inline-flex; align-items: center; gap: 0.4em;
+    min-height: 44px; padding: 0 0.6rem; border-radius: var(--r-pill); cursor: pointer;
+    font-weight: 600; font-size: var(--step--1); letter-spacing: 0.04em;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary svg { width: 1.25em; height: 1.25em; }
+  summary:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+
+  ul {
+    position: absolute; inset-inline-end: 0; top: calc(100% + 0.5rem); z-index: 60;
+    min-width: 12rem; margin: 0; padding: var(--s-2);
+    background: var(--schild); color: var(--putz);
+    border: 1px solid var(--line-on-dark); border-radius: var(--r-m);
+    box-shadow: 0 18px 40px rgb(0 0 0 / 0.35);
+  }
+  .lang[open] ul { animation: drop var(--dur-base) var(--ease-out); }
+  a {
+    display: flex; align-items: center; min-height: 44px; padding: 0 var(--s-4);
+    border-radius: var(--r-s); text-decoration: none; color: inherit;
+  }
+  a:hover { background: var(--schild-2); }
+  a[aria-current] { color: var(--neon); font-weight: 600; }
+  a[aria-current]::after { content: ''; margin-inline-start: auto; width: 6px; height: 6px; border-radius: 50%; background: var(--neon); box-shadow: var(--glow-s); }
+  a:lang(ar) { font-family: var(--font-ar); }
+  @keyframes drop { from { opacity: 0; transform: translateY(-4px); } }
+</style>
+
+<script>
+  // Close on outside click or Escape.
+  document.querySelectorAll<HTMLDetailsElement>('[data-lang-menu]').forEach((d) => {
+    document.addEventListener('click', (e) => { if (d.open && !d.contains(e.target as Node)) d.open = false; });
+    d.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary')?.focus(); }
+    });
+  });
+</script>

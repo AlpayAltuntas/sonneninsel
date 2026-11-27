@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "title": "Sonneninsel Hamburg-Wilhelmsburg | Tanning, Beauty & Kiosk 61 To Go",
+    "description": "Tanning salon, beauty treatments and a kiosk with fresh baked goods & coffee to go – Neuenfelder Straße 91, 21109 Hamburg. Call us or send a WhatsApp.",
+    "ogAlt": "Sonneninsel in the evening: black sign with golden neon lettering"
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "nav": "Main navigation",
+    "home": "Sonneninsel – home",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "quick": "Quick contact",
+    "lang": "Choose language",
+    "langCurrent": "Current language"
+  },
+  "nav": {
+    "sun": "Sun",
+    "beauty": "Beauty",
+    "kiosk": "Kiosk",
+    "visit": "Directions",
+    "call": "Call"
+  },
+  "hero": {
+    "h1": "Your piece of sunshine in Wilhelmsburg.",
+    "sub": "Tanning, beauty and Kiosk 61 To Go under one roof – coffee from 6:30 am.",
+    "call": "Call now",
+    "whatsapp": "Message us on WhatsApp",
+    "photoAlt": "Sonneninsel in the evening: black sign with golden neon lettering, the kiosk counter on the left, the salon on the right."
+  },
+  "status": {
+    "openUntil": "Open now · until {time}",
+    "closedOpens": "Closed · opens {day} {time}",
+    "closedOpensToday": "Closed · opens today at {time}",
+    "studio": "Studio",
+    "kiosk": "Kiosk"
+  },
+  "worlds": {
+    "h2": "Three reasons to drop by",
+    "sun": {
+      "title": "Tanning salon",
+      "text": "Modern sunbeds, spotless cabins and personal advice for your skin type.",
+      "link": "To the tanning salon"
+    },
+    "beauty": {
+      "title": "Beauty studio",
+      "text": "Care and treatments that do you good – in a calm, warm atmosphere.",
+      "link": "To beauty"
+    },
+    "kiosk": {
+      "title": "Kiosk 61 To Go",
+      "text": "Fresh baked goods, filled rolls and coffee to go – from early in the morning.",
+      "link": "To the kiosk"
+    }
+  },
+  "sun": {
+    "h2": "Sunshine whenever you want it.",
+    "text": "A holiday tan in November or a moment of warmth after work: in our well-kept cabins you tan relaxed and safely. We’re happy to advise which sunbed and how many minutes suit your skin type.",
+    "points": [
+      "High-quality sunbeds",
+      "Cleaned after every session",
+      "Personal skin-type advice",
+      "No appointment needed – or call ahead"
+    ],
+    "pricesTitle": "Prices",
+    "prices": {
+      "perMinute": "Per minute",
+      "card10": "10-session card, 10 minutes each",
+      "monthly": "Monthly pass, unlimited"
+    },
+    "from": "from",
+    "legal": "Sunbeds are for ages 18 and over (German UV Protection Ordinance).",
+    "photoAlt": "Sunbed cabin at Sonneninsel"
+  },
+  "beauty": {
+    "h2": "Time for you.",
+    "text": "Besides the sun, we take care of everything that makes you glow. Lean back – we’ll do the rest.",
+    "servicesTitle": "Our treatments",
+    "services": {
+      "kosmetik": "Facials & skin care",
+      "wimpern": "Lash lift & tint",
+      "brauen": "Brow shaping & tint",
+      "manikuere": "Manicure",
+      "spraytan": "Spray tan"
+    },
+    "cta": "Request an appointment on WhatsApp",
+    "whatsappText": "Hello Sonneninsel, I’d like to book a beauty appointment for …",
+    "photoAlt": "Treatment room at Sonneninsel"
+  },
+  "kiosk": {
+    "h2": "Fresh and to go.",
+    "text": "Your first roll in the morning, something filled at lunchtime, a good coffee in between: Kiosk 61 To Go is there whenever you need something good, fast.",
+    "boardTitle": "Kiosk 61 To Go",
+    "items": {
+      "coffee": "Coffee to go",
+      "cappuccino": "Cappuccino to go",
+      "franzbroetchen": "Franzbrötchen (Hamburg cinnamon pastry)",
+      "brotchenKaese": "Filled roll, cheese",
+      "brotchenSchinken": "Filled roll, ham",
+      "brotchenMett": "Filled roll, Mett (seasoned raw pork)"
+    },
+    "more": "Plus cold drinks, snacks and sweets.",
+    "hint": "The kiosk has its own opening hours – usually earlier than the studio.",
+    "order": "Pre-order rolls",
+    "orderText": "Hello Kiosk 61, I’d like to pre-order for tomorrow morning: …",
+    "altMilk": "Milk being steamed at an espresso machine",
+    "altTray": "A tray with four coffees carried across the counter",
+    "altOven": "Fresh loaves in a stone oven"
+  },
+  "visit": {
+    "h2": "How to find us.",
+    "text": "Right on Neuenfelder Straße in Wilhelmsburg.",
+    "route": "Get directions",
+    "hoursTitle": "Opening hours",
+    "studio": "Tanning & Beauty",
+    "kiosk": "Kiosk 61 To Go",
+    "closed": "closed",
+    "days": {
+      "mo": "Monday",
+      "di": "Tuesday",
+      "mi": "Wednesday",
+      "do": "Thursday",
+      "fr": "Friday",
+      "sa": "Saturday",
+      "so": "Sunday"
+    },
+    "daysShort": {
+      "mo": "Mon",
+      "di": "Tue",
+      "mi": "Wed",
+      "do": "Thu",
+      "fr": "Fri",
+      "sa": "Sat",
+      "so": "Sun"
+    },
+    "holidays": "Hours may differ on public holidays."
+  },
+  "contact": {
+    "h2": "Call or message us.",
+    "text": "A quick question, an appointment, or an order for tomorrow morning? We’re here for you.",
+    "call": "Call",
+    "whatsapp": "Send a WhatsApp",
+    "whatsappText": "Hello Sonneninsel, I’d like to book an appointment for …",
+    "instagram": "Instagram"
+  },
+  "footer": {
+    "imprint": "Legal notice",
+    "privacy": "Privacy",
+    "credits": "Photo credits",
+    "rights": "Sonneninsel · Beauty · Sun · Kiosk",
+    "legalNote": "(in German)"
+  },
+  "bar": {
+    "call": "Call",
+    "whatsapp": "WhatsApp"
+  }
+}

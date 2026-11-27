@@ -1,0 +1,21 @@
+---
+/**
+ * Placeholder frame for a client photograph that does not exist yet.
+ * Brand-styled (a faint sun on the frame), no visible text. Replace with <Image> once the photo arrives.
+ * data-todo names the photograph the client must supply.
+ */
+import SunMark from './SunMark.astro';
+interface Props { todo: string; ratio?: string; ratioSm?: string; tone?: 'dark' | 'light'; class?: string; alt: string }
+const { todo, ratio = '4 / 5', ratioSm, tone = 'dark', class: cls, alt } = Astro.props;
+---
+<div class:list={['slot', `slot-${tone}`, 'frame', cls]} style={`--r:${ratio};--r-sm:${ratioSm ?? ratio}`} data-todo={todo} role="img" aria-label={alt}>
+  <SunMark />
+</div>
+<style>
+  .slot { display: grid; place-items: center; position: relative; isolation: isolate; aspect-ratio: var(--r); }
+  @media (max-width: 899px) { .slot { aspect-ratio: var(--r-sm); } }
+  .slot :global(.sun-mark) { width: 38%; opacity: 0.22; }
+  .slot-dark { background: radial-gradient(120% 80% at 50% 100%, #3a2f25 0%, var(--schild-2) 60%); color: var(--neon); }
+  .slot-light { background: radial-gradient(120% 80% at 50% 100%, #f1e2c9 0%, var(--sand) 60%); color: var(--bernstein); }
+  .slot-light :global(.sun-mark) { opacity: 0.45; }
+</style>

@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Sonneninsel – Design Tokens ("Golden Hour")
+   Source of truth: design-system/MASTER.md
+   ========================================================================== */
+
+:root {
+  /* ---- Base palette (taken from the façade concept) ---------------------- */
+  --schild:        #1A1512; /* sign black, warm cocoa black of the façade sign */
+  --schild-2:      #2A231D; /* raised dark surface (menu board, footer) */
+  --neon:          #F2B544; /* neon gold of the lettering & sun rays */
+  --neon-hell:     #FFC95C; /* brighter neon, only for the sun against the dusk sky */
+  --bernstein:     #C7861A; /* amber, decorative only on light (2.6:1) */
+  --bernstein-ink: #8A5A0B; /* amber that passes as text/link on plaster (5.0:1) */
+  --putz:          #F5EBDC; /* plaster of the house wall, light surface */
+  --sand:          #EADCC6; /* alternate light surface, borders on light */
+  --efeu:          #2F6A2C; /* ivy, "open" status on light (5.5:1) */
+  --efeu-hell:     #7CC277; /* ivy, "open" status on dark (8.5:1) */
+
+  /* Dusk sky behind the house: hero sky + contact section only */
+  --abend-1: #8E8AD0; /* lavender */
+  --abend-2: #D9A7B4; /* rosé */
+  --abend-3: #E9A982; /* apricot-peach at the horizon, deep enough for the neon sun to read */
+  --abendhimmel: linear-gradient(180deg, var(--abend-1) 0%, var(--abend-2) 55%, var(--abend-3) 100%);
+
+  /* ---- Semantic roles ------------------------------------------------------ */
+  --bg:            var(--putz);
+  --bg-alt:        var(--sand);
+  --text:          var(--schild);
+  --text-muted:    #4A3F36;            /* AAA: ≥ 7:1 on putz and sand */
+  --link:          var(--bernstein-ink);
+  --line:          color-mix(in srgb, var(--schild) 14%, transparent);
+
+  --bg-dark:       var(--schild);
+  --bg-dark-2:     var(--schild-2);
+  --text-on-dark:  var(--putz);         /* 15.3:1 */
+  --muted-on-dark: #BFB2A3;             /* 8.7:1 */
+  --accent:        var(--neon);         /* 9.9:1 on schild; text OK on dark only */
+  --line-on-dark:  color-mix(in srgb, var(--putz) 16%, transparent);
+
+  --focus:         var(--neon);
+  --focus-on-light: var(--schild);
+
+  /* ---- Type ------------------------------------------------------------------ */
+  --font-sans: "Bricolage Grotesque Variable", "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-ar:   "Vazirmatn Variable", "Vazirmatn", "Noto Sans Arabic", ui-sans-serif, sans-serif;
+  /* Wordmark is an SVG (public/brand/wordmark.svg), set in Sacramento. No web font. */
+
+  /* Fluid scale, ratio ≈ 1.25 (major third), 360 → 1440px */
+  --step--1: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --step-0:  clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1:  clamp(1.25rem, 1.18rem + 0.35vw, 1.4rem);
+  --step-2:  clamp(1.5rem, 1.38rem + 0.6vw, 1.85rem);
+  --step-3:  clamp(1.9rem, 1.66rem + 1.1vw, 2.6rem);
+  --step-4:  clamp(2.4rem, 1.9rem + 2.2vw, 3.8rem);
+  --step-5:  clamp(3rem, 2.1rem + 4vw, 5.6rem);
+
+  --lh-tight: 0.95;
+  --lh-head:  1.08;
+  --lh-body:  1.55;
+  --measure:  62ch;
+
+  /* ---- Space (4px base, spacious) ---------------------------------------- */
+  --s-1: 0.25rem;  --s-2: 0.5rem;  --s-3: 0.75rem; --s-4: 1rem;
+  --s-5: 1.5rem;   --s-6: 2rem;    --s-7: 3rem;    --s-8: 4rem;
+  --s-9: 6rem;     --s-10: 8rem;
+  --section-y: clamp(4.5rem, 3rem + 4vw, 7rem);
+  --gutter:    clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  --max-w:     82rem;
+
+  /* ---- Shape ----------------------------------------------------------------- */
+  --r-pill: 999px;  /* buttons & chips: echo the round stroke caps of the sun */
+  --r-s: 6px;
+  --r-m: 14px;      /* photos */
+  --stroke: 2px;    /* neon line weight for dividers at UI scale */
+
+  /* ---- Light (glow, not shadow) --------------------------------------------- */
+  --glow-s: 0 0 0.35em rgb(242 181 68 / 0.55);
+  --glow-m: 0 0 0.5em rgb(242 181 68 / 0.55), 0 0 1.6em rgb(242 181 68 / 0.28);
+  --glow-filter: drop-shadow(0 0 6px rgb(242 181 68 / 0.6)) drop-shadow(0 0 22px rgb(242 181 68 / 0.3));
+
+  /* ---- Motion ------------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-sunrise: 1400ms;
+}
+
+:root:lang(ar) {
+  --font-sans: var(--font-ar);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-sunrise: 0ms;
+  }
+}

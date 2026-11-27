@@ -1,0 +1,119 @@
+---
+import { Image } from 'astro:assets';
+import OpenStatus from './OpenStatus.astro';
+import fassade from '../assets/images/fassade-konzept.jpg';
+import { business, mapsUrl, DAYS, type Hours, type Day } from '../data/business';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+/** Group consecutive days with identical hours: Mo–Fr 09:00–20:00 */
+function group(h: Hours) {
+  const out: { days: Day[]; text: string }[] = [];
+  for (const d of DAYS) {
+    const text = h[d].length ? h[d].map(([o, c]) => `${o}–${c}`).join(', ') : t.visit.closed;
+    const last = out.at(-1);
+    if (last && last.text === text) last.days.push(d);
+    else out.push({ days: [d], text });
+  }
+  return out.map((g) => ({
+    ...g,
+    label: g.days.length > 1 ? `${t.visit.daysShort[g.days[0]]}–${t.visit.daysShort[g.days.at(-1)!]}` : t.visit.days[g.days[0]],
+  }));
+}
+const tables = [
+  { title: t.visit.studio, rows: group(business.hours.studio), which: 'studio' as const },
+  { title: t.visit.kiosk, rows: group(business.hours.kiosk), which: 'kiosk' as const },
+];
+const { street, postalCode, city, district } = business.address;
+---
+<section id="besuch" class="ground-alt section" aria-labelledby="visit-title">
+  <div class="wrap">
+    <h2 id="visit-title">{t.visit.h2}</h2>
+
+    <p class="type-moment">
+      <a href={mapsUrl} target="_blank" rel="noopener">
+        <span dir="ltr">{street}</span>
+        <span class="city" dir="ltr">{postalCode} {city}-{district}</span>
+      </a>
+    </p>
+
+    <a class="frame facade" href={mapsUrl} target="_blank" rel="noopener" aria-label={t.visit.route}>
+      <Image src={fassade} alt={t.hero.photoAlt} widths={[480, 800]} sizes="100vw" />
+    </a>
+
+    <div class="grid">
+      <div class="where">
+        <p class="lead">{t.visit.text}</p>
+        <a class="btn btn-primary" href={mapsUrl} target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          {t.visit.route}
+        </a>
+      </div>
+
+      {tables.map((tb) => (
+        <div class="hours">
+          <h3>{tb.title}</h3>
+          <OpenStatus lang={lang} which={tb.which} />
+          <dl>
+            {tb.rows.map((r) => (
+              <div class="row" data-days={r.days.join(' ')}>
+                <dt>{r.label}</dt>
+                <dd class="num" dir="ltr">{r.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </div>
+    <p class="small muted note">{t.visit.holidays}</p>
+  </div>
+</section>
+
+<style>
+  h2 { margin-bottom: var(--s-5); }
+  .type-moment {
+    max-width: none;
+    font-size: clamp(2.6rem, 1.4rem + 5.2vw, 6rem);
+    font-weight: 700; font-variation-settings: "wdth" 82; line-height: 1;
+    letter-spacing: -0.03em; margin-bottom: var(--s-8);
+  }
+  .type-moment span { unicode-bidi: isolate; text-align: start; }
+  :dir(rtl) .type-moment span { text-align: end; }
+  .type-moment a { text-decoration: none; color: var(--text); display: inline-grid;
+    background: linear-gradient(var(--bernstein), var(--bernstein)) no-repeat 0 100% / 0% 4px;
+    padding-bottom: 0.08em; transition: background-size 500ms var(--ease-out); }
+  .type-moment a:hover, .type-moment a:focus-visible { background-size: 100% 4px; }
+  .city { font-size: 0.42em; letter-spacing: -0.01em; color: var(--text-muted); margin-top: 0.35em; font-weight: 600; }
+  :lang(ar) .type-moment { letter-spacing: 0; }
+
+  .grid { display: grid; gap: var(--s-7); }
+  /* Shown only on small screens, where the hero drops its photo. */
+  .facade { display: block; aspect-ratio: 4 / 3; margin-bottom: var(--s-7); }
+  @media (min-width: 900px) { .facade { display: none; } }
+  .where { display: grid; gap: var(--s-5); justify-items: start; align-content: start; }
+  .hours { display: grid; gap: var(--s-4); align-content: start; }
+    .hours dl { border-top: 1px solid var(--line); }
+  .row { display: flex; justify-content: space-between; gap: var(--s-4); padding-block: var(--s-3); border-bottom: 1px solid var(--line); }
+  .row.is-today { font-weight: 700; }
+  .row { position: relative; }
+  .row.is-today::before { content: ''; position: absolute; inset-inline-start: -14px; top: 50%; width: 6px; height: 6px; border-radius: 50%; background: var(--bernstein); transform: translateY(-50%); }
+  .note { margin-top: var(--s-6); }
+
+  @media (min-width: 900px) {
+    .grid { grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr); gap: var(--s-8); }
+  }
+</style>
+
+<script>
+  const key = ['so', 'mo', 'di', 'mi', 'do', 'fr', 'sa'][
+    ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', weekday: 'short' }).format(new Date()),
+    )
+  ];
+  document.querySelectorAll<HTMLElement>('#besuch [data-days]').forEach((r) => {
+    if (r.dataset.days!.split(' ').includes(key)) r.classList.add('is-today');
+  });
+</script>

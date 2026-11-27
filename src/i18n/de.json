@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "title": "Sonneninsel Hamburg-Wilhelmsburg | Solarium, Beauty & Kiosk 61 To Go",
+    "description": "Solarium, Beauty-Treatments und Kiosk mit frischen Backwaren & Kaffee to go – Neuenfelder Straße 91, 21109 Hamburg. Jetzt anrufen oder per WhatsApp schreiben.",
+    "ogAlt": "Die Sonneninsel am Abend: schwarzes Schild mit goldener Neonschrift"
+  },
+  "a11y": {
+    "skip": "Zum Inhalt springen",
+    "nav": "Hauptnavigation",
+    "home": "Sonneninsel – zur Startseite",
+    "menuOpen": "Menü öffnen",
+    "menuClose": "Menü schließen",
+    "quick": "Schnellkontakt",
+    "lang": "Sprache wählen",
+    "langCurrent": "Aktuelle Sprache"
+  },
+  "nav": {
+    "sun": "Sun",
+    "beauty": "Beauty",
+    "kiosk": "Kiosk",
+    "visit": "Anfahrt",
+    "call": "Anrufen"
+  },
+  "hero": {
+    "h1": "Dein Stück Sonne in Wilhelmsburg.",
+    "sub": "Solarium, Beauty und Kiosk 61 To Go unter einem Dach – Kaffee gibt’s ab 6:30 Uhr.",
+    "call": "Jetzt anrufen",
+    "whatsapp": "Per WhatsApp schreiben",
+    "photoAlt": "Die Sonneninsel am Abend: schwarzes Schild mit goldener Neonschrift, die Kiosk-Theke links, der Salon rechts."
+  },
+  "status": {
+    "openUntil": "Jetzt geöffnet · bis {time} Uhr",
+    "closedOpens": "Geschlossen · öffnet {day} {time} Uhr",
+    "closedOpensToday": "Geschlossen · öffnet heute {time} Uhr",
+    "studio": "Studio",
+    "kiosk": "Kiosk"
+  },
+  "worlds": {
+    "h2": "Drei Gründe vorbeizukommen",
+    "sun": {
+      "title": "Solarium",
+      "text": "Moderne Sonnenbänke, saubere Kabinen, persönliche Beratung zu deinem Hauttyp.",
+      "link": "Zum Solarium"
+    },
+    "beauty": {
+      "title": "Beauty-Studio",
+      "text": "Pflege und Treatments, die dir gut tun – in ruhiger, warmer Atmosphäre.",
+      "link": "Zu Beauty"
+    },
+    "kiosk": {
+      "title": "Kiosk 61 To Go",
+      "text": "Frische Backwaren, belegte Brötchen und Kaffee to go – ab früh morgens.",
+      "link": "Zum Kiosk"
+    }
+  },
+  "sun": {
+    "h2": "Sonne, wann immer du willst.",
+    "text": "Ob Urlaubsbräune im November oder ein kurzer Wärme-Moment nach Feierabend: In unseren gepflegten Kabinen bräunst du entspannt und sicher. Wir beraten dich gern, welche Bank und welche Dauer zu deinem Hauttyp passen.",
+    "points": [
+      "Hochwertige Sonnenbänke",
+      "Nach jeder Nutzung hygienisch gereinigt",
+      "Persönliche Hauttyp-Beratung",
+      "Ohne Termin – oder kurz vorher anrufen"
+    ],
+    "pricesTitle": "Preise",
+    "prices": {
+      "perMinute": "Pro Minute",
+      "card10": "10er-Karte, je 10 Minuten",
+      "monthly": "Monatsabo, unbegrenzt"
+    },
+    "from": "ab",
+    "legal": "Solariennutzung ab 18 Jahren (UV-Schutz-Verordnung).",
+    "photoAlt": "Sonnenbank-Kabine der Sonneninsel"
+  },
+  "beauty": {
+    "h2": "Zeit für dich.",
+    "text": "Neben der Sonne kümmern wir uns um alles, was dich strahlen lässt. Lehn dich zurück – wir machen den Rest.",
+    "servicesTitle": "Unsere Treatments",
+    "services": {
+      "kosmetik": "Kosmetik & Gesichtspflege",
+      "wimpern": "Wimpernlifting & -färben",
+      "brauen": "Augenbrauen zupfen & färben",
+      "manikuere": "Maniküre",
+      "spraytan": "Sprühbräune"
+    },
+    "cta": "Termin per WhatsApp anfragen",
+    "whatsappText": "Hallo Sonneninsel, ich hätte gern einen Beauty-Termin für …",
+    "photoAlt": "Behandlungsraum der Sonneninsel"
+  },
+  "kiosk": {
+    "h2": "Frisch auf die Hand.",
+    "text": "Morgens das erste Brötchen, mittags was Belegtes, zwischendurch ein guter Kaffee: Unser Kiosk 61 To Go ist für alle da, die schnell etwas Gutes brauchen.",
+    "boardTitle": "Kiosk 61 To Go",
+    "items": {
+      "coffee": "Kaffee to go",
+      "cappuccino": "Cappuccino to go",
+      "franzbroetchen": "Franzbrötchen",
+      "brotchenKaese": "Belegtes Brötchen, Käse",
+      "brotchenSchinken": "Belegtes Brötchen, Schinken",
+      "brotchenMett": "Belegtes Brötchen, Mett"
+    },
+    "more": "Dazu kalte Getränke, Snacks und Süßes.",
+    "hint": "Der Kiosk hat eigene Öffnungszeiten – meist früher auf als das Studio.",
+    "order": "Brötchen vorbestellen",
+    "orderText": "Hallo Kiosk 61, ich möchte für morgen früh vorbestellen: …",
+    "altMilk": "Milch wird an der Siebträgermaschine aufgeschäumt",
+    "altTray": "Ein Tablett mit vier Kaffees wird über die Theke getragen",
+    "altOven": "Frische Brote im Steinofen"
+  },
+  "visit": {
+    "h2": "So findest du uns.",
+    "text": "Direkt an der Neuenfelder Straße in Wilhelmsburg.",
+    "route": "Route planen",
+    "hoursTitle": "Öffnungszeiten",
+    "studio": "Solarium & Beauty",
+    "kiosk": "Kiosk 61 To Go",
+    "closed": "geschlossen",
+    "days": {
+      "mo": "Montag",
+      "di": "Dienstag",
+      "mi": "Mittwoch",
+      "do": "Donnerstag",
+      "fr": "Freitag",
+      "sa": "Samstag",
+      "so": "Sonntag"
+    },
+    "daysShort": {
+      "mo": "Mo",
+      "di": "Di",
+      "mi": "Mi",
+      "do": "Do",
+      "fr": "Fr",
+      "sa": "Sa",
+      "so": "So"
+    },
+    "holidays": "An Feiertagen können die Zeiten abweichen."
+  },
+  "contact": {
+    "h2": "Ruf an oder schreib uns.",
+    "text": "Kurze Frage, Terminwunsch oder Bestellung für morgen früh? Wir sind für dich da.",
+    "call": "Anrufen",
+    "whatsapp": "WhatsApp schreiben",
+    "whatsappText": "Hallo Sonneninsel, ich hätte gern einen Termin für …",
+    "instagram": "Instagram"
+  },
+  "footer": {
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "credits": "Bildnachweis",
+    "rights": "Sonneninsel · Beauty · Sun · Kiosk",
+    "legalNote": ""
+  },
+  "bar": {
+    "call": "Anrufen",
+    "whatsapp": "WhatsApp"
+  }
+}

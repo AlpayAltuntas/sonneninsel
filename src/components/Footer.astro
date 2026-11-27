@@ -1,0 +1,55 @@
+---
+import SunMark from './SunMark.astro';
+import Wordmark from './Wordmark.astro';
+import { business, mapsUrl } from '../data/business';
+import { useTranslations, legalPath, type Lang } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+const { street, postalCode, city } = business.address;
+---
+<footer class="site-footer ground-dark-2">
+  <div class="wrap inner">
+    <div class="lockup">
+      <SunMark />
+      <Wordmark label />
+      <span class="tag">BEAUTY · SUN · KIOSK</span>
+    </div>
+
+    <div class="cols">
+      <address>
+        <a class="link" href={mapsUrl} target="_blank" rel="noopener"><span dir="ltr">{street}<br />{postalCode} {city}</span></a>
+        <a class="link num" href={business.phone.href} dir="ltr">{business.phone.display}</a>
+      </address>
+      <ul role="list" class="legal">
+        <li><a class="link" href={legalPath('/impressum/')} hreflang="de">{t.footer.imprint}</a></li>
+        <li><a class="link" href={legalPath('/datenschutz/')} hreflang="de">{t.footer.privacy}</a></li>
+        {t.footer.legalNote && <li class="note">{t.footer.legalNote}</li>}
+      </ul>
+    </div>
+
+    <p class="bottom small muted">
+      <span>© {year} {t.footer.rights}</span>
+      <!-- Stand-in photo credits: remove once the client's own photographs replace them. -->
+      <a class="credits" href={legalPath('/bildnachweis/')} hreflang="de">{t.footer.credits}: Wikimedia Commons</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding-block: var(--s-9) var(--s-7); }
+  .inner { display: grid; gap: var(--s-8); }
+  .lockup { display: grid; justify-items: center; gap: var(--s-3); color: var(--neon); filter: var(--glow-filter); }
+  .lockup :global(.sun-mark) { width: 5.5rem; }
+  .lockup :global(.wordmark) { width: clamp(14rem, 30vw, 22rem); }
+  .tag { font-size: var(--step--1); letter-spacing: 0.32em; font-weight: 500; color: var(--text-on-dark); filter: none; }
+  .cols { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-6); border-top: 1px solid var(--line-on-dark); padding-top: var(--s-6); }
+  address { font-style: normal; display: grid; gap: var(--s-3); }
+  address a, .legal a { display: inline-flex; min-height: 44px; align-items: center; }
+  .legal { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-6); margin: 0; padding: 0; }
+  .note { color: var(--muted-on-dark); font-size: var(--step--1); }
+  .bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3); max-width: none; }
+  .credits { color: inherit; text-underline-offset: 2px; display: inline-flex; min-height: 44px; align-items: center; }
+</style>

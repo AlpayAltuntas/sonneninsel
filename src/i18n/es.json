@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "title": "Sonneninsel Hamburgo-Wilhelmsburg | Solárium, Belleza y Kiosk 61 To Go",
+    "description": "Solárium, tratamientos de belleza y quiosco con bollería recién hecha y café para llevar – Neuenfelder Straße 91, 21109 Hamburgo. Llámanos o escríbenos por WhatsApp.",
+    "ogAlt": "La Sonneninsel al atardecer: cartel negro con letras de neón doradas"
+  },
+  "a11y": {
+    "skip": "Ir al contenido",
+    "nav": "Navegación principal",
+    "home": "Sonneninsel – inicio",
+    "menuOpen": "Abrir menú",
+    "menuClose": "Cerrar menú",
+    "quick": "Contacto rápido",
+    "lang": "Elegir idioma",
+    "langCurrent": "Idioma actual"
+  },
+  "nav": {
+    "sun": "Sun",
+    "beauty": "Beauty",
+    "kiosk": "Kiosk",
+    "visit": "Cómo llegar",
+    "call": "Llamar"
+  },
+  "hero": {
+    "h1": "Tu rincón de sol en Wilhelmsburg.",
+    "sub": "Solárium, belleza y Kiosk 61 To Go bajo un mismo techo – café desde las 6:30.",
+    "call": "Llamar ahora",
+    "whatsapp": "Escribir por WhatsApp",
+    "photoAlt": "La Sonneninsel al atardecer: cartel negro con letras de neón doradas, el mostrador del quiosco a la izquierda y el salón a la derecha."
+  },
+  "status": {
+    "openUntil": "Abierto ahora · hasta las {time}",
+    "closedOpens": "Cerrado · abre el {day} a las {time}",
+    "closedOpensToday": "Cerrado · abre hoy a las {time}",
+    "studio": "Estudio",
+    "kiosk": "Quiosco"
+  },
+  "worlds": {
+    "h2": "Tres motivos para pasarte",
+    "sun": {
+      "title": "Solárium",
+      "text": "Camas solares modernas, cabinas impecables y asesoramiento personal según tu tipo de piel.",
+      "link": "Al solárium"
+    },
+    "beauty": {
+      "title": "Estudio de belleza",
+      "text": "Cuidados y tratamientos que te sientan bien – en un ambiente tranquilo y cálido.",
+      "link": "A belleza"
+    },
+    "kiosk": {
+      "title": "Kiosk 61 To Go",
+      "text": "Bollería recién hecha, bocadillos y café para llevar – desde primera hora.",
+      "link": "Al quiosco"
+    }
+  },
+  "sun": {
+    "h2": "Sol cuando quieras.",
+    "text": "Un bronceado de vacaciones en noviembre o un rato de calor después del trabajo: en nuestras cabinas bien cuidadas te bronceas relajado y con seguridad. Te aconsejamos con gusto qué cama y cuánto tiempo van con tu tipo de piel.",
+    "points": [
+      "Camas solares de alta calidad",
+      "Limpieza higiénica tras cada uso",
+      "Asesoramiento personal según tu tipo de piel",
+      "Sin cita – o llama antes de venir"
+    ],
+    "pricesTitle": "Precios",
+    "prices": {
+      "perMinute": "Por minuto",
+      "card10": "Bono de 10 sesiones, 10 minutos cada una",
+      "monthly": "Abono mensual, ilimitado"
+    },
+    "from": "desde",
+    "legal": "Uso del solárium a partir de 18 años (normativa alemana de protección UV).",
+    "photoAlt": "Cabina de bronceado de la Sonneninsel"
+  },
+  "beauty": {
+    "h2": "Tiempo para ti.",
+    "text": "Además del sol, nos ocupamos de todo lo que te hace brillar. Relájate – nosotros hacemos el resto.",
+    "servicesTitle": "Nuestros tratamientos",
+    "services": {
+      "kosmetik": "Cosmética y cuidado facial",
+      "wimpern": "Lifting y tinte de pestañas",
+      "brauen": "Depilación y tinte de cejas",
+      "manikuere": "Manicura",
+      "spraytan": "Bronceado en spray"
+    },
+    "cta": "Pedir cita por WhatsApp",
+    "whatsappText": "Hola Sonneninsel, me gustaría una cita de belleza para …",
+    "photoAlt": "Sala de tratamientos de la Sonneninsel"
+  },
+  "kiosk": {
+    "h2": "Recién hecho, para llevar.",
+    "text": "El primer panecillo de la mañana, algo relleno a mediodía y un buen café entre medias: nuestro Kiosk 61 To Go está para todos los que quieren algo rico, rápido.",
+    "boardTitle": "Kiosk 61 To Go",
+    "items": {
+      "coffee": "Café para llevar",
+      "cappuccino": "Capuchino para llevar",
+      "franzbroetchen": "Franzbrötchen (bollo de canela típico de Hamburgo)",
+      "brotchenKaese": "Panecillo de queso",
+      "brotchenSchinken": "Panecillo de jamón",
+      "brotchenMett": "Panecillo de Mett (carne de cerdo picada cruda)"
+    },
+    "more": "Además, bebidas frías, snacks y dulces.",
+    "hint": "El quiosco tiene su propio horario – normalmente abre antes que el estudio.",
+    "order": "Reservar panecillos",
+    "orderText": "Hola Kiosk 61, quiero hacer un pedido para mañana temprano: …",
+    "altMilk": "Leche espumándose en la máquina de espresso",
+    "altTray": "Una bandeja con cuatro cafés llevada a lo largo de la barra",
+    "altOven": "Panes recién hechos en un horno de piedra"
+  },
+  "visit": {
+    "h2": "Cómo encontrarnos.",
+    "text": "Justo en la Neuenfelder Straße, en Wilhelmsburg.",
+    "route": "Cómo llegar",
+    "hoursTitle": "Horario",
+    "studio": "Solárium y belleza",
+    "kiosk": "Kiosk 61 To Go",
+    "closed": "cerrado",
+    "days": {
+      "mo": "Lunes",
+      "di": "Martes",
+      "mi": "Miércoles",
+      "do": "Jueves",
+      "fr": "Viernes",
+      "sa": "Sábado",
+      "so": "Domingo"
+    },
+    "daysShort": {
+      "mo": "lun",
+      "di": "mar",
+      "mi": "mié",
+      "do": "jue",
+      "fr": "vie",
+      "sa": "sáb",
+      "so": "dom"
+    },
+    "holidays": "En festivos el horario puede variar."
+  },
+  "contact": {
+    "h2": "Llámanos o escríbenos.",
+    "text": "¿Una pregunta rápida, una cita o un pedido para mañana temprano? Estamos aquí para ti.",
+    "call": "Llamar",
+    "whatsapp": "Escribir por WhatsApp",
+    "whatsappText": "Hola Sonneninsel, me gustaría una cita para …",
+    "instagram": "Instagram"
+  },
+  "footer": {
+    "imprint": "Aviso legal",
+    "privacy": "Privacidad",
+    "credits": "Créditos de fotos",
+    "rights": "Sonneninsel · Beauty · Sun · Kiosk",
+    "legalNote": "(en alemán)"
+  },
+  "bar": {
+    "call": "Llamar",
+    "whatsapp": "WhatsApp"
+  }
+}

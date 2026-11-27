@@ -1,0 +1,47 @@
+---
+import PhotoSlot from './PhotoSlot.astro';
+import PriceList from './PriceList.astro';
+import { business, formatPrice } from '../data/business';
+import { useTranslations, languages, type Lang } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const intl = languages[lang].intl;
+const rows = business.prices.sun.map((p) => ({
+  label: t.sun.prices[p.key],
+  price: `${'from' in p && p.from ? `${t.sun.from} ` : ''}${formatPrice(p.price, intl)}`,
+}));
+---
+<section id="sun" class="ground-dark-2 section" aria-labelledby="sun-title">
+  <div class="wrap split">
+    <PhotoSlot todo="Sonnenbank-Kabine (Hochformat)" ratio="4 / 5" ratioSm="3 / 2" alt={t.sun.photoAlt} class="pic" />
+    <div class="copy">
+      <h2 id="sun-title">{t.sun.h2}</h2>
+      <p class="lead muted">{t.sun.text}</p>
+      <ul class="points" role="list">
+        {t.sun.points.map((p) => <li>{p}</li>)}
+      </ul>
+      <div class="board">
+        <h3>{t.sun.pricesTitle}</h3>
+        <PriceList rows={rows} />
+        <p class="small muted legal">{t.sun.legal}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .split { display: grid; gap: var(--s-7); align-items: center; }
+  .copy { display: grid; gap: var(--s-5); }
+  .points { display: grid; gap: var(--s-2); margin: 0; padding: 0; }
+  .points li { display: flex; gap: var(--s-3); align-items: baseline; }
+  .points li::before { content: ''; flex: none; width: 0.9rem; height: 2px; background: var(--neon); box-shadow: var(--glow-s); transform: translateY(-0.3em); border-radius: 2px; }
+  .board { margin-top: var(--s-3); padding-top: var(--s-5); border-top: 1px solid var(--line-on-dark); display: grid; gap: var(--s-4); }
+    .legal { margin-top: var(--s-2); }
+  @media (min-width: 900px) {
+    .split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-9); }
+  }
+  /* Stacked: text first, picture after. */
+  @media (max-width: 899px) { .split > :global(.pic) { order: 2; } }
+</style>

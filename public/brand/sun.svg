@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 10 680 320" role="img" aria-label="Sonneninsel">
+  <g fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round">
+    <path class="sun-arc" d="M175 320C175 234.39 257.83 165 360 165S545 234.39 545 320"/>
+    <path class="ray" d="M150 320H30"/>
+    <path class="ray" d="M165.98 251.12 55.12 205.2"/>
+    <path class="ray" d="M211.51 192.72 126.66 107.87"/>
+    <path class="ray" d="M279.64 153.7 233.71 42.84"/>
+    <path class="ray" d="M360 140V20"/>
+    <path class="ray" d="M440.36 153.7 486.29 42.84"/>
+    <path class="ray" d="M508.49 192.72 593.34 107.87"/>
+    <path class="ray" d="M554.02 251.12 664.88 205.2"/>
+    <path class="ray" d="M570 320H690"/>
+  </g>
+</svg>

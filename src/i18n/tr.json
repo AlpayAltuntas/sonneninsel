@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "title": "Sonneninsel Hamburg-Wilhelmsburg | Solaryum, Güzellik & Kiosk 61 To Go",
+    "description": "Solaryum, güzellik bakımları ve taze unlu mamuller & kahve sunan kiosk – Neuenfelder Straße 91, 21109 Hamburg. Hemen ara veya WhatsApp’tan yaz.",
+    "ogAlt": "Akşam saatlerinde Sonneninsel: altın neon yazılı siyah tabela"
+  },
+  "a11y": {
+    "skip": "İçeriğe geç",
+    "nav": "Ana menü",
+    "home": "Sonneninsel – ana sayfa",
+    "menuOpen": "Menüyü aç",
+    "menuClose": "Menüyü kapat",
+    "quick": "Hızlı iletişim",
+    "lang": "Dil seç",
+    "langCurrent": "Geçerli dil"
+  },
+  "nav": {
+    "sun": "Sun",
+    "beauty": "Beauty",
+    "kiosk": "Kiosk",
+    "visit": "Yol tarifi",
+    "call": "Ara"
+  },
+  "hero": {
+    "h1": "Wilhelmsburg’daki güneş köşen.",
+    "sub": "Solaryum, güzellik ve Kiosk 61 To Go tek çatı altında – kahve sabah 6:30’dan itibaren.",
+    "call": "Hemen ara",
+    "whatsapp": "WhatsApp’tan yaz",
+    "photoAlt": "Akşam saatlerinde Sonneninsel: altın neon yazılı siyah tabela, solda kiosk tezgâhı, sağda salon."
+  },
+  "status": {
+    "openUntil": "Şu an açık · kapanış {time}",
+    "closedOpens": "Kapalı · açılış {day} {time}",
+    "closedOpensToday": "Kapalı · açılış bugün {time}",
+    "studio": "Stüdyo",
+    "kiosk": "Kiosk"
+  },
+  "worlds": {
+    "h2": "Uğramak için üç neden",
+    "sun": {
+      "title": "Solaryum",
+      "text": "Modern solaryum cihazları, tertemiz kabinler, cilt tipine göre kişisel danışmanlık.",
+      "link": "Solaryuma git"
+    },
+    "beauty": {
+      "title": "Güzellik stüdyosu",
+      "text": "Sakin ve sıcak bir ortamda sana iyi gelen bakım ve uygulamalar.",
+      "link": "Güzelliğe git"
+    },
+    "kiosk": {
+      "title": "Kiosk 61 To Go",
+      "text": "Taze unlu mamuller, sandviç ekmekler ve kahve – sabahın erken saatlerinden itibaren.",
+      "link": "Kioska git"
+    }
+  },
+  "sun": {
+    "h2": "İstediğin zaman güneş.",
+    "text": "Kasımda tatil bronzluğu ya da iş çıkışı kısa bir sıcaklık molası: Bakımlı kabinlerimizde rahatça ve güvenle bronzlaşırsın. Cilt tipine hangi cihazın ve ne kadar sürenin uygun olduğunu seve seve anlatırız.",
+    "points": [
+      "Yüksek kaliteli solaryum cihazları",
+      "Her kullanımdan sonra hijyenik temizlik",
+      "Kişisel cilt tipi danışmanlığı",
+      "Randevusuz – ya da gelmeden önce ara"
+    ],
+    "pricesTitle": "Fiyatlar",
+    "prices": {
+      "perMinute": "Dakika başı",
+      "card10": "10’luk kart, her biri 10 dakika",
+      "monthly": "Aylık abonelik, sınırsız"
+    },
+    "from": "başlayan",
+    "legal": "Solaryum 18 yaşından itibaren kullanılabilir (Alman UV Koruma Yönetmeliği).",
+    "photoAlt": "Sonneninsel’de solaryum kabini"
+  },
+  "beauty": {
+    "h2": "Kendine zaman ayır.",
+    "text": "Güneşin yanı sıra seni ışıl ışıl gösterecek her şeyle ilgileniyoruz. Arkana yaslan – gerisini biz hallederiz.",
+    "servicesTitle": "Bakımlarımız",
+    "services": {
+      "kosmetik": "Kozmetik & yüz bakımı",
+      "wimpern": "Kirpik lifting & boyama",
+      "brauen": "Kaş alma & boyama",
+      "manikuere": "Manikür",
+      "spraytan": "Sprey bronzlaştırma"
+    },
+    "cta": "WhatsApp’tan randevu iste",
+    "whatsappText": "Merhaba Sonneninsel, … için bir güzellik randevusu almak istiyorum.",
+    "photoAlt": "Sonneninsel’de bakım odası"
+  },
+  "kiosk": {
+    "h2": "Taze ve elden ele.",
+    "text": "Sabah ilk ekmeğin, öğlen bir sandviç, arada güzel bir kahve: Kiosk 61 To Go, hızlıca güzel bir şey isteyen herkes için burada.",
+    "boardTitle": "Kiosk 61 To Go",
+    "items": {
+      "coffee": "Kahve (paket)",
+      "cappuccino": "Cappuccino (paket)",
+      "franzbroetchen": "Franzbrötchen (Hamburg tarçınlı çöreği)",
+      "brotchenKaese": "Peynirli sandviç ekmek",
+      "brotchenSchinken": "Jambonlu sandviç ekmek (domuz)",
+      "brotchenMett": "Mett’li sandviç ekmek (çiğ domuz kıyması)"
+    },
+    "more": "Ayrıca soğuk içecekler, atıştırmalıklar ve tatlılar.",
+    "hint": "Kioskun kendi çalışma saatleri var – genelde stüdyodan daha erken açılır.",
+    "order": "Ekmek ön siparişi ver",
+    "orderText": "Merhaba Kiosk 61, yarın sabah için ön sipariş vermek istiyorum: …",
+    "altMilk": "Espresso makinesinde süt köpürtülüyor",
+    "altTray": "Dört kahvelik bir tepsi tezgâh boyunca taşınıyor",
+    "altOven": "Taş fırında taze ekmekler"
+  },
+  "visit": {
+    "h2": "Bizi nasıl bulursun.",
+    "text": "Wilhelmsburg’da, doğrudan Neuenfelder Straße üzerinde.",
+    "route": "Yol tarifi al",
+    "hoursTitle": "Çalışma saatleri",
+    "studio": "Solaryum & Güzellik",
+    "kiosk": "Kiosk 61 To Go",
+    "closed": "kapalı",
+    "days": {
+      "mo": "Pazartesi",
+      "di": "Salı",
+      "mi": "Çarşamba",
+      "do": "Perşembe",
+      "fr": "Cuma",
+      "sa": "Cumartesi",
+      "so": "Pazar"
+    },
+    "daysShort": {
+      "mo": "Pzt",
+      "di": "Sal",
+      "mi": "Çar",
+      "do": "Per",
+      "fr": "Cum",
+      "sa": "Cmt",
+      "so": "Paz"
+    },
+    "holidays": "Resmî tatillerde saatler değişebilir."
+  },
+  "contact": {
+    "h2": "Ara ya da yaz.",
+    "text": "Kısa bir soru, randevu isteği ya da yarın sabah için sipariş mi? Senin için buradayız.",
+    "call": "Ara",
+    "whatsapp": "WhatsApp’tan yaz",
+    "whatsappText": "Merhaba Sonneninsel, … için randevu almak istiyorum.",
+    "instagram": "Instagram"
+  },
+  "footer": {
+    "imprint": "Künye",
+    "privacy": "Gizlilik",
+    "credits": "Fotoğraf kaynakları",
+    "rights": "Sonneninsel · Beauty · Sun · Kiosk",
+    "legalNote": "(Almanca)"
+  },
+  "bar": {
+    "call": "Ara",
+    "whatsapp": "WhatsApp"
+  }
+}

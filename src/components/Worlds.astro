@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import PhotoSlot from './PhotoSlot.astro';
+import tablett from '../assets/images/standin/kaffee-tablett.jpg';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section class="worlds ground-dark section" aria-labelledby="worlds-title">
+  <div class="wrap">
+    <h2 id="worlds-title" class="visually-hidden">{t.worlds.h2}</h2>
+    <ul role="list" class="strip">
+      <li>
+        <a class="world" href="#sun">
+          <PhotoSlot todo="Sonnenbank-Kabine, warm beleuchtet" ratio="4 / 3" alt={t.sun.photoAlt} />
+          <h3>{t.worlds.sun.title}</h3>
+          <p class="muted">{t.worlds.sun.text}</p>
+          <span class="link more">{t.worlds.sun.link}</span>
+        </a>
+      </li>
+      <li>
+        <a class="world" href="#beauty">
+          <PhotoSlot todo="Beauty-Behandlungsplatz" ratio="4 / 3" alt={t.beauty.photoAlt} />
+          <h3>{t.worlds.beauty.title}</h3>
+          <p class="muted">{t.worlds.beauty.text}</p>
+          <span class="link more">{t.worlds.beauty.link}</span>
+        </a>
+      </li>
+      <li>
+        <a class="world" href="#kiosk">
+          <div class="frame" style="aspect-ratio:4 / 3">
+            <!-- STAND-IN: replace with a photo of the Kiosk 61 counter -->
+            <Image src={tablett} alt={t.kiosk.altTray} widths={[480, 640, 800]} sizes="(max-width: 559px) 100vw, (max-width: 799px) 40vw, 30vw" style="object-position:45% 60%" />
+          </div>
+          <h3>{t.worlds.kiosk.title}</h3>
+          <p class="muted">{t.worlds.kiosk.text}</p>
+          <span class="link more">{t.worlds.kiosk.link}</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .strip { display: grid; margin: 0; padding: 0; }
+  .strip > li + li { border-top: var(--stroke) solid var(--neon); margin-top: var(--s-6); padding-top: var(--s-6); }
+  .world {
+    display: grid; gap: var(--s-4); align-content: start; text-decoration: none; color: inherit;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .world:focus-visible { transition: none; }
+  .world:hover { transform: translateY(-2px); }
+  .world:focus-visible { outline: 2px solid var(--neon); outline-offset: 8px; border-radius: var(--r-s); }
+  .world:hover .more { background-size: 100% 1.5px; }
+  .world h3 { margin-top: var(--s-2); }
+  .more { justify-self: start; color: var(--neon); }
+
+  /* Tablet: picture beside text, so three worlds don't become three screens. */
+  @media (min-width: 560px) and (max-width: 799px) {
+    .world { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--s-6); align-items: center; }
+    .world > :global(:first-child) { grid-row: span 3; }
+    .world h3 { margin-top: 0; }
+  }
+  @media (min-width: 800px) {
+    .strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .strip > li { padding-inline: var(--s-6); }
+    .strip > li:first-child { padding-inline-start: 0; }
+    .strip > li:last-child { padding-inline-end: 0; }
+    .strip > li + li { border-top: 0; margin-top: 0; padding-top: 0; border-inline-start: var(--stroke) solid var(--neon); }
+  }
+</style>

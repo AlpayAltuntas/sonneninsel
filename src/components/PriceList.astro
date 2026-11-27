@@ -1,0 +1,21 @@
+---
+/** Name … price rows with dot leaders, like a menu board. */
+interface Props { rows: { label: string; price: string }[]; class?: string }
+const { rows, class: cls } = Astro.props;
+---
+<dl class:list={['prices', cls]}>
+  {rows.map((r) => (
+    <div class="row">
+      <dt>{r.label}</dt>
+      <dd class="num">{r.price}</dd>
+    </div>
+  ))}
+</dl>
+<style>
+  .prices { display: grid; gap: var(--s-3); }
+  .row { display: flex; align-items: baseline; gap: var(--s-2); }
+  .row::after { content: ''; order: 1; flex: 1; min-width: 1.5rem; border-bottom: 1px dotted currentColor; opacity: 0.35; transform: translateY(-0.3em); }
+  dt { order: 0; }
+  dd { order: 2; font-weight: 600; white-space: nowrap; }
+  :global(:is(.ground-dark, .ground-dark-2)) dd { color: var(--neon); }
+</style>

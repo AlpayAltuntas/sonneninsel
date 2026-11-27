@@ -1,0 +1,16 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { business } from '../data/business';
+const { street, postalCode, city } = business.address;
+---
+<LegalPage lang="de" title="Impressum">
+  <!-- PLACEHOLDER: Phase 6 – real data from the client. Legally required before going live (§ 5 DDG). -->
+  <h2>Angaben gemäß § 5 DDG</h2>
+  <p><mark>[Inhaber/in, Vor- und Nachname]</mark><br />Sonneninsel<br />{street}<br />{postalCode} {city}</p>
+  <h2>Kontakt</h2>
+  <p>Telefon: <mark>{business.phone.display}</mark><br />E-Mail: <mark>[E-Mail-Adresse]</mark></p>
+  <h2>Umsatzsteuer-ID</h2>
+  <p><mark>[USt-IdNr. gemäß § 27a UStG, falls vorhanden]</mark></p>
+  <h2>Verantwortlich für den Inhalt</h2>
+  <p><mark>[Name, Anschrift wie oben]</mark></p>
+</LegalPage>
